@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
-    
-    // ВАШИ КЛЮЧИ SUPABASE
+ 
     var SUPABASE_URL = 'https://jitiltvlidtmchvpefix.supabase.co'; 
     var SUPABASE_KEY = 'sb_publishable_FeaJ4UYhey_Zv8VJLGadWA_dZRs4KAh';
     var CONTACT_PHONE = '+7 (938) 865-46-65';
 
-    /* ---------- Уведомления ---------- */
     function showToast(message, type) {
         var toast = document.createElement('div');
         toast.className = 'toast toast-' + (type || 'success');
@@ -18,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 4000);
     }
 
-    /* ---------- Отправка заявок ---------- */
     function isSpam(form) {
         var traps = form.querySelectorAll('.hp-field');
         for (var i = 0; i < traps.length; i++) {
@@ -27,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return false;
     }
 
-    // Запись в БД Supabase
     function saveToDb(type, data) {
         var table = type === 'callback' ? 'callbacks' : (type === 'review' ? 'reviews' : 'orders');
         var row = {};
@@ -65,7 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Отправка на почту FormSubmit (в фоне, без ожидания)
     function sendMailBackground(form, fields) {
         var action = form.getAttribute('action') || '';
         if (action.indexOf('formsubmit.co/') === -1) { return; }
@@ -80,43 +75,88 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Мы не ждем окончания этого запроса (нет .then)
         fetch(action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify(payload)
         }).catch(function (err) {
-            console.warn('Письмо не ушло (это нормально при локальном тестировании):', err);
+            console.warn('Фоновое письмо не ушло:', err);
         });
     }
 
-    // Главная функция отправки: сохраняем в БД -> показываем уведомление -> шлем письмо в фоне
     function submitData(form, type, data, mailFields) {
         if (isSpam(form)) { return Promise.resolve(); }
-        
         return saveToDb(type, data).then(function () {
-            // Данные в базе! Сразу шлем письмо (не ждем ответа) и завершаем работу.
             sendMailBackground(form, mailFields);
             return true;
         });
     }
 
-    function lockButton(btn) {
+    function handleButton(btn) {
         var label = btn.textContent;
         btn.textContent = 'Отправка...';
         btn.disabled = true;
-        return function () { btn.textContent = label; btn.disabled = false; };
+        return {
+            unlock: function() { btn.textContent = label; btn.disabled = false; }
+        };
     }
 
     function isValidName(value) {
         return value.length >= 2 && /^[А-Яа-яЁёA-Za-z\s-]+$/.test(value);
     }
 
-    /* ---------- МОДАЛЬНОЕ ОКНО (Обратный звонок) ---------- */
+    var header = document.querySelector('.header');
+    var toTop = document.getElementById('toTop');
+    var onScroll = function () {
+        if (header) { header.classList.toggle('is-scrolled', window.scrollY > 10); }
+        if (toTop) { toTop.classList.toggle('is-visible', window.scrollY > 500); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    if (toTop) {
+        toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
+
+    var currentPage = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.header__nav a').forEach(function (link) {
+        if (link.getAttribute('href') === currentPage) { link.classList.add('is-current'); }
+    });
+
+    var mobileMenu = document.getElementById('mobileMenu');
+    var burgerBtn = document.getElementById('burgerBtn');
+    var closeMenuBtn = document.getElementById('closeMenuBtn');
+
+    function setMenu(open, returnFocus) {
+        if (!mobileMenu) { return; }
+        mobileMenu.classList.toggle('active', open);
+        document.body.classList.toggle('menu-open', open);
+        if (burgerBtn) {
+            burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burgerBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        }
+        if (open && closeMenuBtn) { closeMenuBtn.focus({ preventScroll: true }); }
+        if (!open && returnFocus && burgerBtn) { burgerBtn.focus({ preventScroll: true }); }
+    }
+
+    if (mobileMenu && burgerBtn && closeMenuBtn) {
+        burgerBtn.addEventListener('click', function () { setMenu(true); });
+        closeMenuBtn.addEventListener('click', function () { setMenu(false, true); });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { setMenu(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) { setMenu(false, true); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 1024 && mobileMenu.classList.contains('active')) { setMenu(false); }
+        });
+    }
+
     var modal = document.getElementById('callbackModal');
     var closeModalBtn = document.getElementById('closeModal');
 
     function openModal() {
+        setMenu(false);
         if (!modal) return;
         modal.classList.add('active');
         document.body.classList.add('modal-open');
@@ -135,9 +175,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         closeModalBtn.addEventListener('click', closeModal);
         modal.addEventListener('click', function (e) { if (e.target === modal) { closeModal(); } });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) { closeModal(); }
+        });
     }
 
-    /* ---------- МАСКА ТЕЛЕФОНА ---------- */
     document.querySelectorAll('input[type="tel"]').forEach(function (input) {
         input.addEventListener('input', function () {
             var digits = this.value.replace(/\D/g, '');
@@ -158,7 +200,6 @@ document.addEventListener('DOMContentLoaded', function () {
         el.addEventListener('input', function () { el.classList.remove('is-invalid'); });
     });
 
-    /* ---------- ФОРМА ОБРАТНОГО ЗВОНКА ---------- */
     var callbackForm = document.getElementById('callbackForm');
     if (callbackForm) {
         callbackForm.addEventListener('submit', function (e) {
@@ -175,7 +216,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            var unlock = lockButton(callbackForm.querySelector('button[type="submit"]'));
+            var btnManager = handleButton(callbackForm.querySelector('button[type="submit"]'));
             var name = nameInput.value.trim();
 
             submitData(callbackForm, 'callback', {
@@ -188,11 +229,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 closeModal();
             }).catch(function (err) {
                 showToast('Ошибка: ' + (err.rejected ? err.message : 'Проверьте интернет'), 'error');
-            }).finally(unlock);
+            }).then(function () {
+                btnManager.unlock();
+            });
         });
     }
 
-    /* ---------- ВЫВОД ОТЗЫВОВ ИЗ БАЗЫ ---------- */
     function starsFor(rating) {
         var n = Math.max(1, Math.min(5, parseInt(rating, 10) || 5));
         return new Array(n + 1).join('\u2605') + new Array(6 - n).join('\u2606');
@@ -210,7 +252,6 @@ document.addEventListener('DOMContentLoaded', function () {
     (function loadReviews() {
         var grid = document.querySelector('.reviews__grid');
         if (!grid) { return; }
-        
         fetch(SUPABASE_URL + '/rest/v1/reviews?is_approved=eq.true&order=created_at.desc&limit=20', {
             headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
         }).then(function (r) { return r.json(); })
@@ -222,7 +263,6 @@ document.addEventListener('DOMContentLoaded', function () {
           }).catch(function (e) { });
     })();
 
-    /* ---------- ФОРМА ОТЗЫВА ---------- */
     var reviewForm = document.getElementById('reviewForm');
     if (reviewForm) {
         reviewForm.addEventListener('submit', function (e) {
@@ -244,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            var unlock = lockButton(reviewForm.querySelector('button[type="submit"]'));
+            var btnManager = handleButton(reviewForm.querySelector('button[type="submit"]'));
             var stars = parseInt(rating.value, 10);
 
             submitData(reviewForm, 'review', {
@@ -262,11 +302,44 @@ document.addEventListener('DOMContentLoaded', function () {
                 reviewForm.reset();
             }).catch(function (err) {
                 showToast('Ошибка: ' + (err.rejected ? err.message : 'Проверьте интернет'), 'error');
-            }).finally(unlock);
+            }).then(function () {
+                btnManager.unlock();
+            });
         });
     }
 
-    /* ---------- ФОРМА ЗАКАЗА ---------- */
+    var filter = document.getElementById('menuFilter');
+    if (filter) {
+        var cards = document.querySelectorAll('#catalogGrid .promo-card');
+        var search = document.getElementById('menuSearch');
+        var chips = filter.querySelectorAll('.menu-filter__chip');
+        var empty = filter.querySelector('.menu-filter__empty');
+        var activeCategory = 'all';
+
+        var applyFilter = function () {
+            var query = search.value.trim().toLowerCase();
+            var visible = 0;
+            cards.forEach(function (card) {
+                var matchCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+                var matchText = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+                var show = matchCat && matchText;
+                card.classList.toggle('is-filtered-out', !show);
+                if (show) { visible++; }
+            });
+            empty.hidden = visible !== 0;
+        };
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.classList.remove('is-active'); });
+                chip.classList.add('is-active');
+                activeCategory = chip.dataset.category;
+                applyFilter();
+            });
+        });
+        search.addEventListener('input', applyFilter);
+    }
+
     var orderForm = document.getElementById('orderForm');
     if (orderForm) {
         var typeRadios = orderForm.querySelectorAll('input[name="receive"]');
@@ -319,7 +392,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            var unlock = lockButton(document.getElementById('orderSubmit'));
+            var btnManager = handleButton(document.getElementById('orderSubmit'));
             var quantity = parseInt(qty.value, 10);
             var comment = orderForm.elements.comment.value.trim();
 
@@ -340,7 +413,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 updateReceive();
             }).catch(function (err) {
                 showToast('Ошибка: ' + (err.rejected ? err.message : 'Проверьте интернет'), 'error');
-            }).finally(unlock);
+            }).then(function () {
+                btnManager.unlock();
+            });
         });
     }
 });

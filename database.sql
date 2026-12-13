@@ -1,14 +1,9 @@
--- База данных кондитерской «Sweet dreams»
--- Импорт: phpMyAdmin → Импорт → выбрать этот файл
--- или в консоли: mysql -u root < database.sql
-
 CREATE DATABASE IF NOT EXISTS `sweet_dreams`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
 USE `sweet_dreams`;
 
--- Заявки на обратный звонок
 CREATE TABLE IF NOT EXISTS `callbacks` (
     `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name`       VARCHAR(100) NOT NULL,
@@ -19,7 +14,6 @@ CREATE TABLE IF NOT EXISTS `callbacks` (
     KEY `idx_callbacks_status` (`status`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Отзывы: is_approved = 1 — отзыв публикуется на сайте автоматически
 CREATE TABLE IF NOT EXISTS `reviews` (
     `id`          INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name`        VARCHAR(100) NOT NULL,
@@ -31,7 +25,6 @@ CREATE TABLE IF NOT EXISTS `reviews` (
     KEY `idx_reviews_approved` (`is_approved`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Заказы: доставка или самовывоз
 CREATE TABLE IF NOT EXISTS `orders` (
     `id`           INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name`         VARCHAR(100) NOT NULL,
@@ -50,7 +43,6 @@ CREATE TABLE IF NOT EXISTS `orders` (
     KEY `idx_orders_date` (`receive_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Кто оставил контакты на сайте (обратный звонок / отзыв / заказ)
 CREATE TABLE IF NOT EXISTS `users` (
     `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name`       VARCHAR(100) NOT NULL,

@@ -1,4 +1,3 @@
-/* ===== Шрифты ===== */
 @font-face {
     font-family: 'Montserrat';
     src: url('fonts/Montserrat-Regular.ttf') format('truetype');
@@ -96,7 +95,6 @@ ul {
     outline-offset: 2px;
 }
 
-/* ===== Общие блоки ===== */
 .container {
     width: 100%;
     max-width: 1240px;
@@ -155,8 +153,6 @@ ul {
     line-height: 1.6;
     color: rgb(85, 85, 85);
 }
-
-/* ===== Кнопки ===== */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -164,13 +160,12 @@ ul {
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: 14px;
     line-height: 1;
-    color: rgb(26, 26, 26);
+    color: aliceblue;
     cursor: pointer;
     border: none;
     border-radius: 8px;
-    transition: background-color .25s, color .25s, border-color .25s;
     background-color: rgb(20, 175, 191);
-    color: aliceblue;
+    transition: all 0.3s ease; 
 }
 
 .btn-yellow {
@@ -182,7 +177,14 @@ ul {
 }
 
 .btn-yellow:hover {
-    background: rgb(20, 175, 191);
+    background: rgb(17, 150, 163);
+    box-shadow: 0 6px 15px rgba(20, 175, 191, 0.4); 
+    transform: translateY(-2px); 
+}
+
+.btn-yellow:active {
+    transform: translateY(0); 
+    box-shadow: 0 2px 5px rgba(20, 175, 191, 0.3);
 }
 
 .btn-outline {
@@ -190,23 +192,71 @@ ul {
     border: 2.5px solid rgb(20, 175, 191);
     padding: 14px 22px;
     margin-left: 20px;
+    color: rgb(26, 26, 26);
 }
 
 .btn-outline:hover {
-    background: rgb(236, 171, 238);
-    border-color: rgb(236, 171, 238);
+    background: rgb(20, 175, 191);
+    border-color: rgb(20, 175, 191);
+    color: rgb(255, 255, 255);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(20, 175, 191, 0.3);
+}
+
+.btn-outline:active {
+    transform: translateY(0);
 }
 
 .btn-light {
     background: transparent;
     color: rgb(255, 255, 255);
+    border: 2px solid rgb(255, 255, 255);
+    padding: 12px 24px;
 }
 
 .btn-light:hover {
-    background: rgb(20, 175, 191);
-    color: rgb(255, 255, 255);
+    background: rgb(255, 255, 255);
+    color: rgb(20, 175, 191);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
 }
-/* ===== Шапка ===== */
+
+.btn-light:active {
+    transform: translateY(0);
+}
+
+.menu-card__bottom .btn {
+    width: 110px;
+    min-width: 0;
+    padding: 13px 0;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: rgb(20, 175, 191);
+    color: aliceblue;
+}
+
+.menu-card__bottom .btn:hover {
+    background-color: rgb(17, 150, 163);
+    transform: translateY(-2px);
+}
+
+@media (hover: none) {
+    .btn-yellow:hover,
+    .btn-outline:hover,
+    .btn-light:hover,
+    .menu-card__bottom .btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    .btn-outline:hover {
+        background: rgb(255, 255, 255);
+        color: rgb(26, 26, 26);
+    }
+    .btn-light:hover {
+        background: transparent;
+        color: rgb(255, 255, 255);
+    }
+}
 .header {
     position: fixed;
     top: 0;
@@ -262,8 +312,6 @@ ul {
     color: rgb(0, 0, 0);
     max-width: 160px;
 }
-
-/* Навигация — обычные текстовые ссылки с аккуратным подчёркиванием */
 .header__nav {
     display: flex;
     align-items: center;
@@ -333,7 +381,7 @@ ul {
 .burger-btn {
     display: none;
 }
-/* ===== Мобильное меню ===== */
+
 .mobile-menu {
     position: fixed;
     top: 0;
@@ -453,7 +501,6 @@ ul {
     }
 }
 
-/* ===== Мессенджеры сбоку ===== */
 .messengers {
     position: fixed;
     top: 50%;
@@ -487,7 +534,6 @@ ul {
     object-fit: contain;
 }
 
-/* ===== Хлебные крошки ===== */
 .breadcrumbs {
     max-width: 1240px;
     margin: 0 auto;
@@ -504,10 +550,9 @@ ul {
     margin: 0 5px;
 }
 
-/* ===== Главный экран ===== */
 .hero {
     position: relative;
-    padding: 150px 0 100px;   /* было 90px сверху — увеличили под шапку */
+    padding: 150px 0 100px;   
     background: url("../picture/kapkeyk.jpg") center / cover no-repeat;
     overflow: hidden;
 }
@@ -529,18 +574,18 @@ ul {
     position: relative;
     z-index: 1;
     display: flex;
-    justify-content: center;      /* центрируем по горизонтали */
+    justify-content: center;      
     align-items: center;
     max-width: 1240px;
     margin: 0 auto;
     padding: 0 20px;
-    min-height: 60vh;             /* чтобы баннер был повыше */
+    min-height: 60vh;           
 }
 
 .hero__content {
     display: flex;
     flex-direction: column;
-    align-items: center;          /* всё по центру */
+    align-items: center;          
     max-width: 720px;
     text-align: center;
 }
@@ -572,7 +617,7 @@ ul {
     color: rgb(20, 175, 191);
 }
 
-/* Список: по центру, но пункты выровнены влево */
+
 .hero__list {
     display: inline-flex;
     flex-direction: column;
@@ -598,7 +643,6 @@ ul {
     font-weight: 700;
 }
 
-/* Кнопка снизу — отдельным блоком по центру */
 .hero__btn {
     margin-top: 8px;
     padding: 16px 40px;
@@ -606,7 +650,7 @@ ul {
     font-weight: 600;
     color: rgb(255, 255, 255);
 }
-/* ===== Карточки каталога ===== */
+
 .promo-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -706,7 +750,6 @@ ul {
     border-radius: 8px;
 }
 
-/* ===== Фильтр каталога ===== */
 .menu-filter {
     margin-bottom: 32px;
 }
@@ -767,7 +810,6 @@ ul {
     display: none;
 }
 
-/* ===== Прайс-лист ===== */
 .price-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -795,7 +837,6 @@ ul {
     white-space: nowrap;
 }
 
-/* ===== Преимущества ===== */
 .trust__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -829,7 +870,6 @@ ul {
     color: rgb(119, 119, 119);
 }
 
-/* ===== Как заказать ===== */
 .how__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -878,7 +918,6 @@ ul {
     color: rgb(119, 119, 119);
 }
 
-/* ===== Отзывы ===== */
 .reviews__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -921,7 +960,6 @@ ul {
     color: rgb(26, 26, 26);
 }
 
-/* ===== Форма заказа ===== */
 .order__grid {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
@@ -1007,12 +1045,12 @@ ul {
 .order-form select,
 .order-form textarea {
     width: 100%;
-    padding: 10px 14px;              /* добавили боковые отступы под рамку */
+    padding: 10px 14px;              
     font-family: inherit;
     font-size: 14px;
     color: rgb(26, 26, 26);
     background: rgb(255, 255, 255);
-    border: 1px solid rgb(218, 218, 218);       /* полная обводка вместо только нижней */
+    border: 1px solid rgb(218, 218, 218);       
     border-radius: 8px;
     outline: none;
     transition: border-color .2s, box-shadow .2s;
@@ -1078,7 +1116,6 @@ ul {
     pointer-events: none;
 }
 
-/* ===== Контакты ===== */
 .contact__info {
     padding: 30px;
     background: rgb(255, 255, 255);
@@ -1118,7 +1155,6 @@ ul {
     object-fit: contain;
 }
 
-/* ===== Призыв к действию ===== */
 .cta {
     text-align: center;
     background: rgb(255, 250, 238);
@@ -1156,8 +1192,7 @@ ul {
     background: rgb(20, 175, 191);
     border-color: rgb(20, 175, 191);
 }
-/* ===== Подвал ===== */
-/* ===== Подвал ===== */
+
 .footer {
     width: 100%;
     color: rgb(255, 255, 255);
@@ -1166,10 +1201,9 @@ ul {
 
 .footer .container {
     padding-top: 56px;
-    padding-bottom: 84px;   /* запас под плавающую кнопку «Наверх» */
+    padding-bottom: 84px;   
 }
 
-/* ЖЕСТКО 4 КОЛОНКИ В ОДНУ СТРОКУ */
 .footer__inner {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr auto;
@@ -1233,7 +1267,6 @@ ul {
     object-fit: contain;
 }
 
-/* --- Заголовки --- */
 .footer__heading {
     margin-bottom: 16px;
     font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
@@ -1242,7 +1275,6 @@ ul {
     color: rgb(255, 255, 255);
 }
 
-/* --- 2 колонка: навигация --- */
 .footer__nav {
     display: flex;
     flex-direction: column;
@@ -1258,7 +1290,6 @@ ul {
     opacity: .75;
 }
 
-/* --- 3 колонка: контакты --- */
 .footer__contacts {
     display: flex;
     flex-direction: column;
@@ -1281,11 +1312,10 @@ ul {
     opacity: .9;
 }
 
-/* --- 4 колонка: кнопка --- */
 .footer__btn {
-    justify-self: end;       /* прижимаем вправо */
-    align-self: start;       /* поднята к верху колонки */
-    margin: 40px 0 0;        /* на уровне первой строки контактов, под заголовком */
+    justify-self: end;      
+    align-self: start;      
+    margin: 40px 0 0;        
     padding: 12px 24px;
     font-size: 14px;
     white-space: nowrap;
@@ -1297,7 +1327,6 @@ ul {
     color: rgb(20, 175, 191);
 }
 
-/* --- Нижняя полоса --- */
 .footer__bottom {
     position: relative;
     display: flex;
@@ -1330,7 +1359,7 @@ ul {
 .footer__legal a:hover {
     text-decoration: underline;
 }
-/* ===== Модальное окно ===== */
+
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -1436,7 +1465,6 @@ ul {
     color: rgb(153, 153, 153);
 }
 
-/* ===== Уведомления ===== */
 .toast {
     position: fixed;
     bottom: 24px;
@@ -1470,7 +1498,6 @@ ul {
     background: rgb(229, 57, 53);
 }
 
-/* ===== Адаптив ===== */
 @media (max-width: 1200px) {
     .header__info {
         display: none;
@@ -1565,7 +1592,6 @@ ul {
         gap: 12px;
     }
 
-    /* hero начинается ниже фиксированной шапки */
     .hero {
         padding: 104px 0 50px;
     }
@@ -1680,7 +1706,7 @@ ul {
         transition: none;
     }
 }
-/* ===== О нас ===== */
+
 .about__grid {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
@@ -1743,7 +1769,6 @@ ul {
         max-height: 300px;
     }
 }
-/* ===== Форма отзыва ===== */
 .review-form-wrap {
     width: calc(100% - 40px);
     max-width: 720px;
@@ -1823,7 +1848,7 @@ ul {
         grid-template-columns: 1fr;
     }
 }
-/* ===== Кнопка «Наверх» ===== */
+
 .to-top {
     position: fixed;
     right: 24px;
@@ -1864,7 +1889,6 @@ ul {
     line-height: 1;
 }
 
-/* на мобильных — компактнее */
 @media (max-width: 768px) {
     .to-top {
         right: 16px;
@@ -1874,14 +1898,12 @@ ul {
     }
 }
 
-/* уважаем reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     .to-top {
         transition: none;
     }
 }
 
-/* ===== Отступ под фиксированную шапку на внутренних страницах ===== */
 .page-inner {
     padding-top: 96px;
 }
@@ -1892,7 +1914,6 @@ ul {
     }
 }
 
-/* ===== Мелкие телефоны ===== */
 @media (max-width: 400px) {
     .hero__title {
         font-size: 24px;
@@ -1916,7 +1937,6 @@ ul {
     }
 }
 
-/* длинные заголовки («Политика конфиденциальности») не должны выпирать на узких экранах */
 .title,
 .hero__title {
     overflow-wrap: break-word;
