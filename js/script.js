@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return false;
     }
-
     function saveToDb(type, data) {
         var table = type === 'callback' ? 'callbacks' : (type === 'review' ? 'reviews' : 'orders');
         var row = {};
