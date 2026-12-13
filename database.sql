@@ -19,13 +19,13 @@ CREATE TABLE IF NOT EXISTS `callbacks` (
     KEY `idx_callbacks_status` (`status`, `created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Отзывы (на сайте показывать только is_approved = 1)
+-- Отзывы: is_approved = 1 — отзыв публикуется на сайте автоматически
 CREATE TABLE IF NOT EXISTS `reviews` (
     `id`          INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `name`        VARCHAR(100) NOT NULL,
     `rating`      TINYINT UNSIGNED NOT NULL COMMENT 'от 1 до 5',
     `text`        TEXT NOT NULL,
-    `is_approved` TINYINT(1) NOT NULL DEFAULT 0 COMMENT '0 — на модерации, 1 — опубликован',
+    `is_approved` TINYINT(1) NOT NULL DEFAULT 1 COMMENT '1 — опубликован автоматически',
     `created_at`  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
     KEY `idx_reviews_approved` (`is_approved`, `created_at`)
@@ -48,4 +48,16 @@ CREATE TABLE IF NOT EXISTS `orders` (
     PRIMARY KEY (`id`),
     KEY `idx_orders_status` (`status`, `created_at`),
     KEY `idx_orders_date` (`receive_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Кто оставил контакты на сайте (обратный звонок / отзыв / заказ)
+CREATE TABLE IF NOT EXISTS `users` (
+    `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `name`       VARCHAR(100) NOT NULL,
+    `phone`      VARCHAR(11)  NULL,
+    `email`      VARCHAR(150) NULL,
+    `source`     VARCHAR(20)  NOT NULL DEFAULT 'site' COMMENT 'callback | review | order',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_users_phone` (`phone`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

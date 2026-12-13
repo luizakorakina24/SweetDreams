@@ -35,22 +35,6 @@
     font-display: swap;
 }
 
-/* ===== Переменные и сброс ===== */
-:root {
-    --content-width: 1240px;
-    --color-text: #1a1a1a;
-    --color-muted: #777777;
-    --color-teal: #14afbf;
-    --color-teal-dark: #14afbf;
-    --color-yellow: #14afbf;
-    --color-yellow-dark: #14afbf;
-    --color-cream: #fffaee;
-    --color-pastel-yellow: #fffaee;
-    --color-line: #ededed;
-    --font-base: 'Montserrat', Arial, sans-serif;
-    --font-title: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
-}
-
 *,
 *::before,
 *::after {
@@ -63,11 +47,11 @@ html {
 
 body {
     margin: 0;
-    font-family: var(--font-base);
+    font-family: 'Montserrat', Arial, sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    color: var(--color-text);
-    background: #ffffff;
+    color: rgb(26, 26, 26);
+    background: rgb(255, 255, 255);
     overflow-x: hidden;
 }
 
@@ -108,37 +92,37 @@ ul {
 }
 
 :focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid rgb(20, 175, 191);
     outline-offset: 2px;
 }
 
 /* ===== Общие блоки ===== */
 .container {
     width: 100%;
-    max-width: var(--content-width);
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
 .section {
     padding: 60px 0;
-    border: #000000;
+    border: rgb(0, 0, 0);
 }
 
-.section--cream {
-    background: var(--color-cream);
+.section-cream {
+    background: rgb(255, 250, 238);
 }
 
 .title {
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-weight: 800;
     font-size: 28px;
     line-height: 1.2;
     margin-bottom: 36px;
-    color: #111111;
+    color: rgb(17, 17, 17);
 }
 
-.title--center {
+.title-center {
     text-align: center;
 }
 
@@ -154,7 +138,7 @@ ul {
 }
 
 .section__link {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
     font-size: 14px;
     font-weight: 600;
 }
@@ -169,7 +153,7 @@ ul {
     text-align: center;
     font-size: 15px;
     line-height: 1.6;
-    color: #555555;
+    color: rgb(85, 85, 85);
 }
 
 /* ===== Кнопки ===== */
@@ -177,48 +161,50 @@ ul {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-base);
+    font-family: 'Montserrat', Arial, sans-serif;
     font-size: 14px;
     line-height: 1;
-    color: var(--color-text);
+    color: rgb(26, 26, 26);
     cursor: pointer;
     border: none;
     border-radius: 8px;
     transition: background-color .25s, color .25s, border-color .25s;
+    background-color: rgb(20, 175, 191);
+    color: aliceblue;
 }
 
-.btn--yellow {
-    background: var(--color-yellow);
+.btn-yellow {
+    background: rgb(20, 175, 191);
     padding: 15px 28px;
     min-width: 128px;
-    box-shadow: 0 4px 10px rgba(20, 175, 191, .25);
-    color: #fff;
+    box-shadow: 0 4px 10px rgba(105, 211, 223, 0.25);
+    color: rgb(255, 255, 255);
 }
 
-.btn--yellow:hover {
-    background: var(--color-yellow-dark);
+.btn-yellow:hover {
+    background: rgb(20, 175, 191);
 }
 
-.btn--outline {
-    background: #ffffff;
-    border: 2.5px solid var(--color-yellow);
+.btn-outline {
+    background: rgb(255, 255, 255);
+    border: 2.5px solid rgb(20, 175, 191);
     padding: 14px 22px;
     margin-left: 20px;
 }
 
-.btn--outline:hover {
-    background: #ecabee;
-    border-color: #ecabee;
+.btn-outline:hover {
+    background: rgb(236, 171, 238);
+    border-color: rgb(236, 171, 238);
 }
 
-.btn--light {
+.btn-light {
     background: transparent;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
 }
 
-.btn--light:hover {
-    background: #14afbf;
-    color: #fff;
+.btn-light:hover {
+    background: rgb(20, 175, 191);
+    color: rgb(255, 255, 255);
 }
 /* ===== Шапка ===== */
 .header {
@@ -248,7 +234,7 @@ ul {
     gap: 24px;
     padding: 10px 22px;
     border-radius: 999px;
-    background-color: #71d7ff;
+    background-color: rgb(113, 215, 255);
     box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
 }
 
@@ -269,11 +255,11 @@ ul {
 
 .header__logo-text {
     margin-left: 0;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 15px;
     font-weight: 800;
     line-height: 1.25;
-    color: #000000;
+    color: rgb(0, 0, 0);
     max-width: 160px;
 }
 
@@ -290,7 +276,7 @@ ul {
     position: relative;
     padding: 6px 2px;
     font-weight: 500;
-    color: #333333;
+    color: rgb(51, 51, 51);
     transition: color .2s;
 }
 
@@ -301,14 +287,14 @@ ul {
     right: 0;
     bottom: 0;
     height: 2px;
-    background: var(--color-teal);
+    background: rgb(20, 175, 191);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform .25s;
 }
 
 .header__nav a:hover {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 .header__nav a:hover::after {
@@ -316,7 +302,7 @@ ul {
 }
 
 .header__nav a.is-current {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
     font-weight: 600;
 }
 
@@ -329,7 +315,7 @@ ul {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-    color: #333333;
+    color: rgb(51, 51, 51);
     white-space: nowrap;
     background: transparent;
     border: 1.5px solid rgba(0, 0, 0, .35);
@@ -339,9 +325,9 @@ ul {
 }
 
 .header__callback:hover {
-    background: #333333;
-    border-color: #333333;
-    color: #ffffff;
+    background: rgb(51, 51, 51);
+    border-color: rgb(51, 51, 51);
+    color: rgb(255, 255, 255);
 }
 
 .burger-btn {
@@ -362,8 +348,8 @@ ul {
     padding: 84px 24px 40px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    color: #ffffff;
-    background: var(--color-teal);
+    color: rgb(255, 255, 255);
+    background: rgb(20, 175, 191);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-100%);
@@ -385,7 +371,7 @@ ul {
     height: 48px;
     font-size: 38px;
     line-height: 1;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     background: none;
     border: none;
     cursor: pointer;
@@ -404,7 +390,7 @@ ul {
 
 .mobile-menu__nav a {
     padding: 10px 20px;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     transition: opacity .2s;
 }
 
@@ -440,7 +426,7 @@ ul {
     padding: 6px 10px;
     font-size: 18px;
     font-weight: 600;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
 }
 
 .mobile-menu__btn {
@@ -448,17 +434,17 @@ ul {
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     background: transparent;
-    border: 2px solid #ffffff;
+    border: 2px solid rgb(255, 255, 255);
     border-radius: 30px;
     cursor: pointer;
     transition: background-color .25s, color .25s;
 }
 
 .mobile-menu__btn:hover {
-    color: var(--color-teal);
-    background: #ffffff;
+    color: rgb(20, 175, 191);
+    background: rgb(255, 255, 255);
 }
 
 @media (min-width: 1025px) {
@@ -503,15 +489,15 @@ ul {
 
 /* ===== Хлебные крошки ===== */
 .breadcrumbs {
-    max-width: var(--content-width);
+    max-width: 1240px;
     margin: 0 auto;
     padding: 20px 20px 10px;
     font-size: 14px;
-    color: #888888;
+    color: rgb(136, 136, 136);
 }
 
 .breadcrumbs a {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 .breadcrumbs span {
@@ -545,7 +531,7 @@ ul {
     display: flex;
     justify-content: center;      /* центрируем по горизонтали */
     align-items: center;
-    max-width: var(--content-width);
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 20px;
     min-height: 60vh;             /* чтобы баннер был повыше */
@@ -561,29 +547,29 @@ ul {
 
 .hero__subtitle {
     margin-bottom: 12px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 16px;
-    color: #f1f1f1;
+    color: rgb(241, 241, 241);
 }
 
 .hero__title {
     margin-bottom: 24px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-weight: 800;
     font-size: 52px;
     line-height: 1.1;
     letter-spacing: .02em;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
 }
 
 .hero__price-text {
     margin-bottom: 24px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-weight: 600;
     font-size: 22px;
     line-height: 1.4;
-    color: #14afbf;
+    color: rgb(20, 175, 191);
 }
 
 /* Список: по центру, но пункты выровнены влево */
@@ -594,21 +580,21 @@ ul {
     margin: 0 auto 32px;
     padding-left: 0;
     text-align: left;
-    color: #14afbf;
+    color: rgb(20, 175, 191);
 }
 
 .hero__list li {
     position: relative;
     padding-left: 26px;
     font-size: 16px;
-    color: #f1f1f1;
+    color: rgb(241, 241, 241);
 }
 
 .hero__list li::before {
     content: "✓";
     position: absolute;
     left: 0;
-    color: #14afbf;
+    color: rgb(20, 175, 191);
     font-weight: 700;
 }
 
@@ -618,7 +604,7 @@ ul {
     padding: 16px 40px;
     font-size: 18px;
     font-weight: 600;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
 }
 /* ===== Карточки каталога ===== */
 .promo-grid {
@@ -631,7 +617,7 @@ ul {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
     transition: transform .3s, box-shadow .3s;
@@ -662,7 +648,7 @@ ul {
 .menu-card__title {
     margin-bottom: 18px;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid rgb(237, 237, 237);
     font-size: 20px;
     font-weight: 600;
 }
@@ -687,7 +673,7 @@ ul {
     left: 0;
     width: 6px;
     height: 6px;
-    background: var(--color-teal);
+    background: rgb(20, 175, 191);
     border-radius: 1px;
 }
 
@@ -703,6 +689,8 @@ ul {
     padding: 13px 0;
     font-size: 15px;
     font-weight: 600;
+    background-color: rgb(20, 175, 191);
+    color: aliceblue;
 }
 
 .price {
@@ -714,7 +702,7 @@ ul {
     padding: 0 10px;
     font-size: 15px;
     white-space: nowrap;
-    border: 2.5px solid #14afbf;
+    border: 2.5px solid rgb(20, 175, 191);
     border-radius: 8px;
 }
 
@@ -728,15 +716,15 @@ ul {
     padding: 14px 22px;
     font: inherit;
     font-size: 16px;
-    background: #ffffff;
-    border: 1px solid #e3e3e3;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(227, 227, 227);
     border-radius: 28px;
     outline: none;
     transition: border-color .2s, box-shadow .2s;
 }
 
 .menu-filter__search:focus {
-    border-color: var(--color-teal);
+    border-color: rgb(20, 175, 191);
     box-shadow: 0 0 0 3px rgba(20, 175, 191, .18);
 }
 
@@ -751,28 +739,28 @@ ul {
     padding: 8px 16px;
     font: inherit;
     font-size: 14px;
-    color: #333333;
-    background: #ffffff;
-    border: 1px solid #e3e3e3;
+    color: rgb(51, 51, 51);
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(227, 227, 227);
     border-radius: 20px;
     cursor: pointer;
     transition: background-color .2s, border-color .2s, color .2s;
 }
 
 .menu-filter__chip:hover {
-    border-color: var(--color-teal);
+    border-color: rgb(20, 175, 191);
 }
 
 .menu-filter__chip.is-active {
-    color: #ffffff;
-    background: var(--color-teal);
-    border-color: var(--color-teal);
+    color: rgb(255, 255, 255);
+    background: rgb(20, 175, 191);
+    border-color: rgb(20, 175, 191);
 }
 
 .menu-filter__empty {
     margin-top: 20px;
     text-align: center;
-    color: #888888;
+    color: rgb(136, 136, 136);
 }
 
 .promo-card.is-filtered-out {
@@ -788,10 +776,10 @@ ul {
 
 .price-list__title {
     margin-bottom: 15px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 18px;
     font-weight: 600;
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 .price-list__item {
@@ -800,7 +788,7 @@ ul {
     gap: 12px;
     padding: 10px 0;
     font-size: 14px;
-    border-bottom: 1px dashed #dddddd;
+    border-bottom: 1px dashed rgb(221, 221, 221);
 }
 
 .price-list__item strong {
@@ -817,7 +805,7 @@ ul {
 .trust-card {
     padding: 30px 20px;
     text-align: center;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border: 1px solid rgba(18, 173, 193, .2);
     border-radius: 15px;
     box-shadow: 0 0 20px rgba(18, 173, 193, .15);
@@ -825,7 +813,7 @@ ul {
 }
 
 .trust-card:hover {
-    border-color: #12adc1;
+    border-color: rgb(18, 173, 193);
     box-shadow: 0 0 25px rgba(18, 173, 193, .4);
 }
 
@@ -838,7 +826,7 @@ ul {
 .trust-card__text {
     font-size: 13px;
     line-height: 1.4;
-    color: var(--color-muted);
+    color: rgb(119, 119, 119);
 }
 
 /* ===== Как заказать ===== */
@@ -862,10 +850,10 @@ ul {
     width: 48px;
     height: 48px;
     margin-bottom: 18px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 20px;
     font-weight: 600;
-    background: #14afbf;
+    background: rgb(20, 175, 191);
     border-radius: 50%;
 }
 
@@ -876,7 +864,7 @@ ul {
     left: calc(50% + 40px);
     width: calc(100% - 80px);
     height: 2px;
-    background: #a9dfe5;
+    background: rgb(169, 223, 229);
 }
 
 .how-step h3 {
@@ -887,7 +875,7 @@ ul {
 .how-step p {
     font-size: 15px;
     line-height: 1.6;
-    color: var(--color-muted);
+    color: rgb(119, 119, 119);
 }
 
 /* ===== Отзывы ===== */
@@ -902,7 +890,7 @@ ul {
     flex-direction: column;
     gap: 16px;
     padding: 28px 30px;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
 }
@@ -910,27 +898,27 @@ ul {
 .review-card__rating {
     font-size: 18px;
     letter-spacing: 3px;
-    color: #14afbf;
+    color: rgb(20, 175, 191);
 }
 
 .review-card__text {
     flex: 1;
     font-size: 14px;
     line-height: 1.6;
-    color: #444444;
+    color: rgb(68, 68, 68);
 }
 
 .review-card__author {
     padding-top: 14px;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid rgb(237, 237, 237);
     font-size: 13px;
-    color: var(--color-muted);
+    color: rgb(119, 119, 119);
 }
 
 .review-card__author strong {
     display: block;
     font-size: 15px;
-    color: var(--color-text);
+    color: rgb(26, 26, 26);
 }
 
 /* ===== Форма заказа ===== */
@@ -945,7 +933,7 @@ ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     margin-bottom: 30px;
-    border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid rgb(229, 229, 229);
 }
 
 .order-form__type {
@@ -966,22 +954,22 @@ ul {
     font-size: 15px;
     font-weight: 600;
     text-align: center;
-    color: #999999;
+    color: rgb(153, 153, 153);
     border-bottom: 2px solid transparent;
     transition: color .2s, border-color .2s;
 }
 
 .order-form__type:hover span {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 .order-form__type input:checked + span {
-    color: #111111;
-    border-bottom-color: #14afbf;
+    color: rgb(17, 17, 17);
+    border-bottom-color: rgb(20, 175, 191);
 }
 
 .order-form__type input:focus-visible + span {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid rgb(20, 175, 191);
 }
 
 .order-form__grid {
@@ -996,10 +984,10 @@ ul {
     flex-direction: column;
     gap: 6px;
     font-size: 13px;
-    color: #333333;
+    color: rgb(51, 51, 51);
 }
 
-.order-form__field--full {
+.order-form__field-full {
     margin-bottom: 20px;
 }
 
@@ -1009,7 +997,7 @@ ul {
 
 .order-form__field span {
     font-weight: 600;
-    color: var(--color-text);
+    color: rgb(26, 26, 26);
 }
 .order-form input[type="text"],
 .order-form input[type="tel"],
@@ -1022,9 +1010,9 @@ ul {
     padding: 10px 14px;              /* добавили боковые отступы под рамку */
     font-family: inherit;
     font-size: 14px;
-    color: var(--color-text);
-    background: #ffffff;
-    border: 1px solid #dadada;       /* полная обводка вместо только нижней */
+    color: rgb(26, 26, 26);
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(218, 218, 218);       /* полная обводка вместо только нижней */
     border-radius: 8px;
     outline: none;
     transition: border-color .2s, box-shadow .2s;
@@ -1033,7 +1021,7 @@ ul {
 .order-form input:focus,
 .order-form select:focus,
 .order-form textarea:focus {
-    border-color: #14afbf;
+    border-color: rgb(20, 175, 191);
     box-shadow: 0 0 0 3px rgba(20, 175, 191, .15);
 }
 
@@ -1043,8 +1031,8 @@ ul {
 }
 
 .order-form .is-invalid {
-    color: #e53935;
-    border-color: #e53935;
+    color: rgb(229, 57, 53);
+    border-color: rgb(229, 57, 53);
     box-shadow: 0 0 0 3px rgba(229, 57, 53, .12);
 }
 
@@ -1054,7 +1042,7 @@ ul {
     gap: 10px;
     margin-bottom: 22px;
     font-size: 13px;
-    color: #555555;
+    color: rgb(85, 85, 85);
     cursor: pointer;
 }
 
@@ -1063,11 +1051,11 @@ ul {
     width: 18px;
     height: 18px;
     margin: 2px 0 0;
-    accent-color: var(--color-teal);
+    accent-color: rgb(20, 175, 191);
 }
 
 .order-form__checkbox a {
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
     text-decoration: underline;
 }
 
@@ -1078,7 +1066,7 @@ ul {
 
 .order-form__note {
     font-size: 12px;
-    color: #999999;
+    color: rgb(153, 153, 153);
 }
 
 .hp-field {
@@ -1093,7 +1081,7 @@ ul {
 /* ===== Контакты ===== */
 .contact__info {
     padding: 30px;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border: 1px solid rgba(18, 173, 193, .4);
     border-radius: 12px;
 }
@@ -1110,7 +1098,7 @@ ul {
 
 .contact__info a {
     font-weight: 600;
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 .contact__socials {
@@ -1133,7 +1121,7 @@ ul {
 /* ===== Призыв к действию ===== */
 .cta {
     text-align: center;
-    background: var(--color-pastel-yellow);
+    background: rgb(255, 250, 238);
 }
 
 .cta__text {
@@ -1141,7 +1129,7 @@ ul {
     margin: 0 auto 30px;
     font-size: 16px;
     line-height: 1.6;
-    color: #4a4630;
+    color: rgb(74, 70, 48);
 }
 
 .cta__actions {
@@ -1156,24 +1144,24 @@ ul {
     font-size: 16px;
 }
 
-.cta__actions .btn--call {
+.cta__actions .btn-call {
     margin-left: 0;
-    color: var(--color-teal);
-    background: #ffffff;
-    border-color: var(--color-teal);
+    color: rgb(20, 175, 191);
+    background: rgb(255, 255, 255);
+    border-color: rgb(20, 175, 191);
 }
 
-.cta__actions .btn--call:hover {
-    color: #ffffff;
-    background: var(--color-teal);
-    border-color: var(--color-teal);
+.cta__actions .btn-call:hover {
+    color: rgb(255, 255, 255);
+    background: rgb(20, 175, 191);
+    border-color: rgb(20, 175, 191);
 }
 /* ===== Подвал ===== */
 /* ===== Подвал ===== */
 .footer {
     width: 100%;
-    color: #ffffff;
-    background: var(--color-teal);
+    color: rgb(255, 255, 255);
+    background: rgb(20, 175, 191);
 }
 
 .footer .container {
@@ -1218,11 +1206,11 @@ ul {
 }
 
 .logo__text {
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 15px;
     font-weight: 800;
     line-height: 1.3;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
 }
 
 .footer__socials {
@@ -1248,10 +1236,10 @@ ul {
 /* --- Заголовки --- */
 .footer__heading {
     margin-bottom: 16px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
 }
 
 /* --- 2 колонка: навигация --- */
@@ -1280,7 +1268,7 @@ ul {
 
 .footer__phone {
     font-weight: 600;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     transition: opacity .2s;
 }
 
@@ -1301,12 +1289,12 @@ ul {
     padding: 12px 24px;
     font-size: 14px;
     white-space: nowrap;
-    border: 2px solid #ffffff;
+    border: 2px solid rgb(255, 255, 255);
 }
 
 .footer__btn:hover {
-    background: #ffffff;
-    color: var(--color-teal);
+    background: rgb(255, 255, 255);
+    color: rgb(20, 175, 191);
 }
 
 /* --- Нижняя полоса --- */
@@ -1329,7 +1317,7 @@ ul {
     left: 0;
     right: 0;
     height: 1px;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     opacity: .25;
 }
 
@@ -1367,7 +1355,7 @@ ul {
     width: 100%;
     max-width: 420px;
     padding: 40px;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
     transform: translateY(20px);
@@ -1383,7 +1371,7 @@ ul {
     top: 15px;
     right: 20px;
     font-size: 28px;
-    color: #999999;
+    color: rgb(153, 153, 153);
     background: none;
     border: none;
     cursor: pointer;
@@ -1391,12 +1379,12 @@ ul {
 }
 
 .modal-close:hover {
-    color: #333333;
+    color: rgb(51, 51, 51);
 }
 
 .modal-title {
     margin-bottom: 30px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 22px;
     font-weight: 600;
     text-align: center;
@@ -1415,20 +1403,20 @@ ul {
     padding: 10px 14px;
     font-family: inherit;
     font-size: 14px;
-    background: #ffffff;
-    border: 1px solid #e3e3e3;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(227, 227, 227);
     border-radius: 8px;
     outline: none;
     transition: border-color .2s, box-shadow .2s;
 }
 
 .modal-form input:focus {
-    border-color: #14afbf;
+    border-color: rgb(20, 175, 191);
     box-shadow: 0 0 0 3px rgba(20, 175, 191, .15);
 }
 
 .modal-form .is-invalid {
-    border-color: #e53935;
+    border-color: rgb(229, 57, 53);
     box-shadow: 0 0 0 3px rgba(229, 57, 53, .12);
 }
 
@@ -1445,7 +1433,7 @@ ul {
     font-size: 10px;
     line-height: 1.4;
     text-align: center;
-    color: #999999;
+    color: rgb(153, 153, 153);
 }
 
 /* ===== Уведомления ===== */
@@ -1459,8 +1447,8 @@ ul {
     font-size: 14px;
     line-height: 1.4;
     text-align: center;
-    color: #ffffff;
-    background: var(--color-teal);
+    color: rgb(255, 255, 255);
+    background: rgb(20, 175, 191);
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
     opacity: 0;
@@ -1469,17 +1457,17 @@ ul {
     transition: opacity .3s, transform .3s;
 }
 
-.toast--visible {
+.toast-visible {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
 
-.toast--success {
-    background: #2e7d32;
+.toast-success {
+    background: rgb(46, 125, 50);
 }
 
-.toast--error {
-    background: #e53935;
+.toast-error {
+    background: rgb(229, 57, 53);
 }
 
 /* ===== Адаптив ===== */
@@ -1513,7 +1501,7 @@ ul {
         display: block;
         width: 26px;
         height: 2px;
-        background: #333333;
+        background: rgb(51, 51, 51);
         border-radius: 2px;
     }
 
@@ -1722,7 +1710,7 @@ ul {
     margin-bottom: 20px;
     font-size: 15px;
     line-height: 1.65;
-    color: #444444;
+    color: rgb(68, 68, 68);
 }
 
 .about__list {
@@ -1742,7 +1730,7 @@ ul {
     position: absolute;
     left: 0;
     font-weight: 700;
-    color: var(--color-teal);
+    color: rgb(20, 175, 191);
 }
 
 @media (max-width: 768px) {
@@ -1761,14 +1749,14 @@ ul {
     max-width: 720px;
     margin: 50px auto 60px;
     padding: 32px;
-    background: #ffffff;
+    background: rgb(255, 255, 255);
     border-radius: 16px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
 }
 
 .review-form__title {
     margin-bottom: 8px;
-    font-family: var(--font-title);
+    font-family: 'Montserrat Alternates', 'Montserrat', Arial, sans-serif;
     font-size: 22px;
     font-weight: 700;
     text-align: center;
@@ -1779,7 +1767,7 @@ ul {
     font-size: 14px;
     line-height: 1.5;
     text-align: center;
-    color: var(--color-muted);
+    color: rgb(119, 119, 119);
 }
 
 .review-form__grid {
@@ -1796,9 +1784,9 @@ ul {
     padding: 10px 14px;
     font-family: inherit;
     font-size: 14px;
-    color: var(--color-text);
-    background: #ffffff;
-    border: 1px solid #dadada;
+    color: rgb(26, 26, 26);
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(218, 218, 218);
     border-radius: 8px;
     outline: none;
     transition: border-color .2s, box-shadow .2s;
@@ -1807,7 +1795,7 @@ ul {
 .review-form select:focus,
 .review-form textarea:focus,
 .review-form input[type="text"]:focus {
-    border-color: var(--color-teal);
+    border-color: rgb(20, 175, 191);
     box-shadow: 0 0 0 3px rgba(20, 175, 191, .15);
 }
 
@@ -1821,8 +1809,8 @@ ul {
 }
 
 .review-form .is-invalid {
-    color: #e53935;
-    border-color: #e53935;
+    color: rgb(229, 57, 53);
+    border-color: rgb(229, 57, 53);
     box-shadow: 0 0 0 3px rgba(229, 57, 53, .12);
 }
 
@@ -1845,12 +1833,12 @@ ul {
     align-items: center;
     gap: 8px;
     padding: 12px 20px;
-    font-family: var(--font-base);
+    font-family: 'Montserrat', Arial, sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff;
+    color: rgb(255, 255, 255);
     white-space: nowrap;
-    background: #4ec9da;
+    background: rgb(78, 201, 218);
     border: none;
     border-radius: 30px;
     box-shadow: 0 8px 20px rgba(136, 177, 182, 0.35);
@@ -1868,7 +1856,7 @@ ul {
 }
 
 .to-top:hover {
-    background: #58abcc;
+    background: rgb(88, 171, 204);
 }
 
 .to-top__arrow {
